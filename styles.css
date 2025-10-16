@@ -1,0 +1,71 @@
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;background:#ffeef6;color:#222}
+.app-header{position:sticky;top:0;background:#ffe3ef;border-bottom:1px solid #f8b6d1;padding:12px 16px;text-align:center}
+.app-header h1{margin:0;font-size:22px;color:#c83b77}
+.app{max-width:1000px;margin:0 auto;padding:16px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:none;border-radius:12px;background:#f7c2d9;color:#7b2f52;font-weight:600}
+.tabs button.active{background:#f38cb8;color:#fff}
+.tab{display:none}.tab.active{display:block}
+.card{background:#fff7fb;border:1px solid #f6cde0;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 6px 20px rgba(243,140,184,.15)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chk{display:flex;align-items:center;gap:6px}
+.list{list-style:none;padding:0;margin:8px 0 0 0}
+.list li{display:flex;align-items:center;justify-content:space-between;padding:10px;border:1px solid #f1bdd6;border-radius:12px;background:#fff;margin-bottom:8px}
+.btn{background:#f38cb8;color:#fff;border:none;border-radius:12px;padding:8px 12px;font-weight:700;box-shadow:0 4px 12px rgba(243,140,184,.4)}
+.btn:active{opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.game-card{height:80px;border-radius:14px;border:1px solid #f1bdd6;background:#fff7fb}
+.app-footer{text-align:center;color:#8a5671;padding:24px}
+.stats{gap:16px}
+.stat{background:#fff;border:1px solid #f1bdd6;border-radius:12px;padding:10px 12px}
+/* themes */
+:root{--accent:#f38cb8;--bg:#ffeef6;--soft:#fff7fb}
+[data-theme="mint"]{--accent:#4aae98;--bg:#f0fff9;--soft:#f6fffc}
+[data-theme="lavender"]{--accent:#7e6ad6;--bg:#f6f3ff;--soft:#fbfaff}
+body{background:var(--bg)}
+.tabs button{background:color-mix(in srgb, var(--accent) 30%, white)}
+.tabs button.active,.btn{background:var(--accent)}
+.card{background:var(--soft)}
+.kpi{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid #f1bdd6;border-radius:12px;background:#fff}
+.kpi h3{margin:0;font-size:14px;color:#7b2f52}
+.kpi .value{font-size:20px;font-weight:800;color:var(--accent)}
+
+/* Magical Falling Flowers */
+.flower-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+.flower{position:absolute;font-size:20px;animation:fall linear infinite;opacity:0.7}
+.flower:nth-child(odd){animation-duration:8s}
+.flower:nth-child(even){animation-duration:12s}
+.flower:nth-child(3n){animation-duration:10s}
+.flower:nth-child(5n){animation-duration:15s}
+
+@keyframes fall{
+	0%{transform:translateY(-100px) rotate(0deg);opacity:0.7}
+	10%{opacity:1}
+	90%{opacity:0.7}
+	100%{transform:translateY(100vh) rotate(360deg);opacity:0}
+}
+
+/* Theme-specific flowers */
+[data-theme="rose"] .flower{color:#f38cb8}
+[data-theme="mint"] .flower{color:#4aae98}
+[data-theme="lavender"] .flower{color:#7e6ad6}
+
+/* Flower types */
+.flower.rose::before{content:"🌸"}
+.flower.rose:nth-child(2n)::before{content:"🌺"}
+.flower.rose:nth-child(3n)::before{content:"🌷"}
+.flower.rose:nth-child(5n)::before{content:"🌹"}
+
+.flower.mint::before{content:"🍀"}
+.flower.mint:nth-child(2n)::before{content:"🌿"}
+.flower.mint:nth-child(3n)::before{content:"🌱"}
+.flower.mint:nth-child(5n)::before{content:"🌾"}
+
+.flower.lavender::before{content:"💜"}
+.flower.lavender:nth-child(2n)::before{content:"🟣"}
+.flower.lavender:nth-child(3n)::before{content:"🔮"}
+.flower.lavender:nth-child(5n)::before{content:"✨"}
+
+/* Ensure content is above flowers */
+.app{position:relative;z-index:2}

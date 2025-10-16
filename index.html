@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="manifest" href="./manifest.webmanifest">
+	<meta name="theme-color" content="#F38CB8">
+	<title>PinkPetal Web</title>
+	<link rel="stylesheet" href="./styles.css">
+	<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+	<header class="app-header">
+		<h1>PinkPetal</h1>
+	</header>
+	<main id="app" class="app">
+		<div id="flower-container" class="flower-container"></div>
+		<nav class="tabs">
+			<button data-tab="track" class="active">Track</button>
+			<button data-tab="games">Games</button>
+			<button data-tab="achievements">Achievements</button>
+			<button data-tab="reports">Reports</button>
+			<button data-tab="settings">Settings</button>
+		</nav>
+
+		<section id="tab-track" class="tab active">
+			<div class="card">
+				<h2>Schedule</h2>
+				<form id="form-schedule" class="row">
+					<input id="schedule-title" placeholder="Title" required>
+					<input id="schedule-date" type="datetime-local" required>
+					<input id="schedule-notes" placeholder="Notes (optional)">
+					<button type="submit" class="btn">Add</button>
+				</form>
+				<ul id="list-schedule" class="list"></ul>
+			</div>
+			<div class="grid">
+				<div class="card">
+					<h2>Sleep</h2>
+					<form id="form-sleep" class="row">
+						<input id="sleep-start" type="datetime-local" required>
+						<input id="sleep-end" type="datetime-local" required>
+						<button type="submit" class="btn">Log</button>
+					</form>
+					<ul id="list-sleep" class="list"></ul>
+				</div>
+				<div class="card">
+					<h2>Food</h2>
+					<form id="form-food" class="row">
+						<input id="food-time" type="datetime-local" required>
+						<input id="food-desc" placeholder="What did you eat?" required>
+						<label class="chk"><input id="food-veggies" type="checkbox"> Veggies</label>
+						<button type="submit" class="btn">Log</button>
+					</form>
+					<ul id="list-food" class="list"></ul>
+				</div>
+			</div>
+			<div class="grid">
+				<div class="card">
+					<h2>Drinks</h2>
+					<form id="form-drink" class="row">
+						<input id="drink-time" type="datetime-local" required>
+						<input id="drink-ml" type="number" min="50" step="50" value="500" required>
+						<button type="submit" class="btn">Log</button>
+					</form>
+					<ul id="list-drink" class="list"></ul>
+				</div>
+				<div class="card">
+					<h2>Work</h2>
+					<form id="form-work" class="row">
+						<input id="work-task" placeholder="Task" required>
+						<input id="work-start" type="datetime-local" required>
+						<input id="work-end" type="datetime-local" required>
+						<button type="submit" class="btn">Log</button>
+					</form>
+					<ul id="list-work" class="list"></ul>
+				</div>
+			</div>
+		</section>
+
+		<section id="tab-games" class="tab">
+			<div class="card">
+				<h2>Games</h2>
+				<div class="grid-3">
+					<button class="game-card" data-game="memory">🧠 Memory Match</button>
+					<button class="game-card" data-game="pattern">✨ Pattern Sequence</button>
+					<button class="game-card" data-game="word">📝 Word Scramble</button>
+				</div>
+			</div>
+			<div id="game-area" class="card"></div>
+		</section>
+
+		<section id="tab-achievements" class="tab">
+			<div class="card">
+				<h2>Achievements & Streaks</h2>
+				<div id="streaks" class="row stats"></div>
+				<ul id="list-achievements" class="list"></ul>
+			</div>
+		</section>
+
+		<section id="tab-reports" class="tab">
+			<div class="card">
+				<h2>Daily Report</h2>
+				<div class="row">
+					<label>Date <input id="report-date" type="date"></label>
+					<button id="report-generate" class="btn">Generate</button>
+				</div>
+				<div id="report-kpis" class="grid"></div>
+				<div id="report-details" class="grid"></div>
+			</div>
+		</section>
+
+		<section id="tab-settings" class="tab">
+			<div class="card">
+				<h2>Settings</h2>
+				<div class="row">
+					<label>Theme
+						<select id="theme-select">
+							<option value="rose">Rose</option>
+							<option value="mint">Mint</option>
+							<option value="lavender">Lavender</option>
+						</select>
+					</label>
+					<button id="apply-theme" class="btn">Apply Theme</button>
+				</div>
+				<div class="row">
+					<button id="enable-notifs" class="btn">Enable Reminders</button>
+					<small>Uses browser notifications (where supported).</small>
+				</div>
+			</div>
+		</section>
+	</main>
+	<footer class="app-footer">Made with ❤ for you</footer>
+	<script src="./app.js"></script>
+</body>
+</html>
